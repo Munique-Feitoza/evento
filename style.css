@@ -391,6 +391,8 @@ body {
 .card-icon.github { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
 .card-icon.email { background: rgba(155, 42, 255, 0.2); color: #d070ff; border: 1px solid rgba(155, 42, 255, 0.4); }
 .card-icon.resume { background: rgba(240, 200, 121, 0.15); color: var(--copper-accent); border: 1px solid rgba(240, 200, 121, 0.4); }
+.card-icon.zenodo { background: rgba(0, 255, 102, 0.14); color: #00ff66; border: 1px solid rgba(0, 255, 102, 0.4); }
+.card-icon.lattes { background: rgba(74, 213, 255, 0.16); color: #4ad5ff; border: 1px solid rgba(74, 213, 255, 0.4); }
 
 .card-info {
   flex: 1;
