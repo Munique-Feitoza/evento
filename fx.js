@@ -178,7 +178,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ─── 4. Dock Actions ────────────────────────────────────────────────── */
   const dockConnect = document.getElementById('dock-connect');
-  const dockVcard = document.getElementById('dock-vcard');
   const dockQr = document.getElementById('dock-qr');
 
   if (dockConnect) dockConnect.addEventListener('click', () => document.getElementById('btn-connect-modal')?.click());
@@ -195,38 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  /* ─── 6. vCard Save & Web Share ──────────────────────────────────────── */
-  function downloadVCard() {
-    const vcard = [
-      'BEGIN:VCARD',
-      'VERSION:3.0',
-      'N:Feitoza;Munique;;;',
-      'FN:Munique Feitoza',
-      'TITLE:Software & Systems Engineer | Mainframe (z/OS & COBOL) & Linux Kernel',
-      'EMAIL;TYPE=INTERNET:muniquefeitoz4@gmail.com',
-      'URL:https://muniquefeitoza.online/',
-      'URL;TYPE=LinkedIn:https://www.linkedin.com/in/muniquefeitoza/',
-      'URL;TYPE=GitHub:https://github.com/Munique-Feitoza',
-      'NOTE:IBM Z All Star | Linux Kernel & Open Mainframe Contributor | Top 2 CTF',
-      'END:VCARD'
-    ].join('\r\n');
-
-    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Munique-Feitoza.vcf';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast('📇 Contato salvo! Abra o .vcf para adicionar à agenda.');
-  }
-
-  const btnVcard = document.getElementById('btn-save-vcard');
-  if (btnVcard) btnVcard.addEventListener('click', downloadVCard);
-  if (dockVcard) dockVcard.addEventListener('click', downloadVCard);
-
+  /* ─── 6. Web Share ───────────────────────────────────────────────────── */
   const btnShare = document.getElementById('btn-share');
   if (btnShare) {
     btnShare.addEventListener('click', async () => {

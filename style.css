@@ -91,19 +91,6 @@ a { color: inherit; text-decoration: none; }
 @keyframes drift2 { to { transform: translate3d(-24vmax, -14vmax, 0) scale(1.1); } }
 @keyframes drift3 { to { transform: translate3d(-18vmax, 12vmax, 0) scale(0.85); } }
 
-.cyber-grid {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(255, 42, 133, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 42, 133, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(ellipse at 50% 20%, #000 0%, transparent 78%);
-}
-
 .scroll-progress {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -457,7 +444,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(110deg, var(--pink), #d41a72 45%, var(--violet));
+  background: linear-gradient(110deg, var(--pink), var(--violet), var(--pink));
   background-size: 200% 100%;
   color: #fff;
   border: none;
@@ -468,7 +455,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 8px 26px var(--pink-glow-strong);
-  animation: cta-pulse 3.2s ease-in-out infinite, cta-flow 5s linear infinite;
+  animation: cta-pulse 3.2s ease-in-out infinite, cta-flow 6s linear infinite;
   transition: transform 0.15s var(--ease);
 }
 .btn-primary-connect:active { transform: scale(0.97); }
@@ -480,7 +467,7 @@ a { color: inherit; text-decoration: none; }
 .sparkle { display: inline-block; animation: twinkle 2.4s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(14deg); } }
 
-.quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.7rem; }
+.quick-row { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.7rem; }
 .btn-ghost {
   position: relative;
   overflow: hidden;
