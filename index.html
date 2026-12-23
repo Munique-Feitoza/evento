@@ -3,19 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ff2a85">
-  <meta name="description" content="Munique Feitoza — Software & Systems Engineer · Platform & SRE · Low-Level Systems, Rust, C, Telemetria & Confiabilidade">
+  <meta name="theme-color" content="#0d0714">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Munique Feitoza — Software & Systems Engineer · Mainframe (z/OS & COBOL) · Linux Kernel & Open Mainframe Contributor · Rust, C & Segurança">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Munique Feitoza · Connect">
+  <meta property="og:description" content="Mainframe (z/OS & COBOL), Linux Kernel, Rust, C & Segurança. Vamos nos conectar?">
+  <meta property="og:image" content="https://munique-feitoza.github.io/evento/foto-munique.jpg">
+  <meta property="og:url" content="https://munique-feitoza.github.io/evento/">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Munique Feitoza · Connect</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <script>
+    /* Efeitos só se o JS estiver ativo; fallback garante conteúdo visível caso fx.js falhe */
+    document.documentElement.classList.add('js-fx');
+    setTimeout(function () {
+      if (!window.__fxOk) document.documentElement.classList.add('fx-fallback');
+    }, 3500);
+  </script>
 </head>
 <body>
 
-  <!-- Background Cyberpunk Grid & Neon Glow -->
-  <div class="cyber-glow-bg"></div>
-  <div class="cyber-grid"></div>
+  <!-- Camadas de fundo: rede de nós interativa + aurora + grade -->
+  <canvas id="net-bg" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Barra de status superior -->
   <header class="top-nav">
@@ -23,239 +44,272 @@
       <span class="status-dot"></span>
       <span>ONLINE · WOMEN IN TECH</span>
     </div>
-    <button id="btn-show-qr" class="qr-shortcut-btn" title="Ver QR Code">
+    <button id="btn-show-qr" class="qr-shortcut-btn" type="button" title="Ver QR Code" aria-label="Ver QR Code">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
       <span>QR CODE</span>
     </button>
   </header>
 
   <main class="container">
-    <!-- Header Perfil -->
-    <section class="profile-card">
-      <div class="avatar-wrapper">
-        <div class="avatar-ring"></div>
-        <div class="avatar-inner">
-          <img src="./foto-munique.jpg" alt="Munique Feitoza" class="avatar-img">
+
+    <!-- ═══════════ HERO / PERFIL ═══════════ -->
+    <section class="profile-card spot" id="hero">
+      <div class="hero-halo" aria-hidden="true"></div>
+
+      <div class="avatar-stage rise" style="--i:0">
+        <div class="orbit" aria-hidden="true">
+          <span class="orb" style="--a:0deg"><b>COBOL</b></span>
+          <span class="orb" style="--a:90deg"><b>RUST</b></span>
+          <span class="orb" style="--a:180deg"><b>z/OS</b></span>
+          <span class="orb" style="--a:270deg"><b>C</b></span>
         </div>
-        <div class="chip-tag">DEV</div>
+        <div class="avatar-wrapper" id="avatar-tilt">
+          <div class="avatar-halo"></div>
+          <div class="avatar-ring"></div>
+          <div class="avatar-inner">
+            <img src="./foto-munique.jpg" alt="Foto de Munique Feitoza" class="avatar-img" width="240" height="240" decoding="async" fetchpriority="high">
+          </div>
+          <div class="chip-tag">DEV</div>
+        </div>
       </div>
 
-      <h1 class="profile-name">Munique Feitoza</h1>
-      <p class="profile-role">Software & Systems Engineer · Mainframe (z/OS & COBOL) · Linux Kernel & Open Mainframe Contributor</p>
-      <p class="profile-bio">
+      <h1 class="profile-name rise" style="--i:1" data-text="Munique Feitoza">Munique Feitoza</h1>
+      <p class="profile-role rise" style="--i:2">Engenheira de Software &amp; Sistemas</p>
+
+      <p class="type-line rise" style="--i:3" aria-label="Mainframe, Linux Kernel, Segurança">
+        <span class="tl-prompt">&gt;</span>
+        <span id="type-out"></span><span class="caret"></span>
+      </p>
+
+      <p class="profile-bio rise" style="--i:4">
         Atuo com sistemas de missão crítica: Mainframe (IBM z/OS, COBOL, JCL, HLASM), Linux Kernel (upstream), Rust, C e Segurança.<br>
         <span class="highlight-pink">Prazer em te conhecer no evento!</span> Vamos nos conectar?
       </p>
 
-      <div class="credential-highlight" aria-label="Destaques e Certificações">
+      <div class="credential-highlight rise" style="--i:5" aria-label="Destaques e Certificações">
         <span class="credential-eyebrow">MAINFRAME · LINUX KERNEL · CYBERSECURITY</span>
         <strong>IBM Z All Star · Kernel Contributor · Top 2 CTF</strong>
-        <span>IBM Z Xplore All Star, Advanced & Concepts · HLASM Part 1 & 2 · 3 Commits no Linux Kernel (torvalds/linux) & Open Mainframe Project</span>
+        <span>IBM Z Xplore All Star, Advanced &amp; Concepts · HLASM Part 1 &amp; 2 · 3 commits no Linux Kernel (torvalds/linux) &amp; Open Mainframe Project</span>
       </div>
 
-      <div class="stack-groups">
+      <div class="stack-groups rise" style="--i:6">
         <div class="stack-group">
           <span class="stack-group-title">FOCO PRINCIPAL</span>
           <div class="profile-stacks">
-        <span class="stack-badge stack-cobol">COBOL</span>
-        <span class="stack-badge stack-zos">z/OS</span>
-        <span class="stack-badge stack-jcl">JCL</span>
-        <span class="stack-badge stack-asm">HLASM</span>
+            <span class="stack-badge stack-cobol">COBOL</span>
+            <span class="stack-badge stack-zos">z/OS</span>
+            <span class="stack-badge stack-jcl">JCL</span>
+            <span class="stack-badge stack-asm">HLASM</span>
           </div>
         </div>
         <div class="stack-group secondary-stacks">
-          <span class="stack-group-title">OUTRAS TECNOLOGIAS DOS MEUS PROJETOS</span>
+          <span class="stack-group-title">SISTEMAS, KERNEL &amp; SEGURANÇA</span>
           <div class="profile-stacks">
-        <span class="stack-badge stack-rust">RUST</span>
-        <span class="stack-badge stack-c">C</span>
-        <span class="stack-badge stack-linux">LINUX</span>
-        <span class="stack-badge stack-kotlin">KOTLIN</span>
-        <span class="stack-badge stack-python">PYTHON</span>
-        <span class="stack-badge stack-asm">ASM</span>
-        <span class="stack-badge stack-java">JAVA</span>
-        <span class="stack-badge stack-jsts">JS/TS</span>
+            <span class="stack-badge stack-rust">RUST</span>
+            <span class="stack-badge stack-c">C</span>
+            <span class="stack-badge stack-linux">LINUX KERNEL</span>
+            <span class="stack-badge stack-kotlin">KOTLIN</span>
+            <span class="stack-badge stack-python">PYTHON</span>
+            <span class="stack-badge stack-asm">ASM</span>
+            <span class="stack-badge stack-java">JAVA</span>
+            <span class="stack-badge stack-jsts">JS/TS</span>
           </div>
         </div>
       </div>
 
-      <!-- Botão Destaque: Deixar Contato / Me Manda um Oi -->
-      <button id="btn-connect-modal" class="btn-primary-connect">
+      <!-- Ação principal -->
+      <button id="btn-connect-modal" class="btn-primary-connect rise" style="--i:7" type="button">
         <span class="sparkle">✨</span>
         <span>Deixar meu contato pra gente papear</span>
       </button>
-    </section>
 
-    <!-- Lista de Links / Redes -->
-    <section class="links-section">
-      <div class="section-title">
-        <span>CANAIS & CONTATOS</span>
-        <div class="line"></div>
+      <div class="quick-row rise" style="--i:8">
+        <button id="btn-save-vcard" class="btn-ghost" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          <span>Salvar contato</span>
+        </button>
+        <button id="btn-share" class="btn-ghost" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Compartilhar</span>
+        </button>
       </div>
 
+      <div class="scroll-hint rise" style="--i:9" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ═══════════ ESTATÍSTICAS ═══════════ -->
+    <section class="stats" aria-label="Destaques em números">
+      <div class="stat spot reveal"><b class="stat-n" data-count="3">3</b><span>commits no<br>Linux Kernel</span></div>
+      <div class="stat spot reveal"><b class="stat-n" data-count="2">2</b><span>PRs no Open<br>Mainframe</span></div>
+      <div class="stat spot reveal"><b class="stat-n" data-prefix="#" data-count="2">#2</b><span>CTF HackerSec<br>nacional</span></div>
+      <div class="stat spot reveal"><b class="stat-n" data-prefix="Top " data-count="40">Top 40</b><span>NASA Space Apps<br>global</span></div>
+    </section>
+
+    <!-- ═══════════ LINKS ═══════════ -->
+    <section class="links-section">
+      <div class="section-title reveal"><span>CONECTE-SE COMIGO</span><div class="line"></div></div>
       <div class="links-grid">
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/muniquefeitoza/" target="_blank" rel="noopener noreferrer" class="social-card" data-channel="LinkedIn">
+
+        <a href="https://www.linkedin.com/in/muniquefeitoza/" target="_blank" rel="noopener noreferrer" class="social-card spot reveal" data-channel="LinkedIn">
           <div class="card-icon linkedin">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           </div>
-          <div class="card-info">
-            <div class="card-title">LinkedIn</div>
-            <div class="card-sub">Conectar & Ver Recomendações</div>
-          </div>
+          <div class="card-info"><div class="card-title">LinkedIn</div><div class="card-sub">Conectar &amp; Ver Recomendações</div></div>
           <div class="card-arrow">→</div>
         </a>
 
-        <!-- Email de Contato Seguro -->
-        <a href="mailto:muniquefeitoz4@gmail.com?subject=Ol%C3%A1%20Munique!%20Nos%20conhecemos%20no%20evento%20Tech" class="social-card" data-channel="Email">
+        <a href="mailto:muniquefeitoz4@gmail.com?subject=Ol%C3%A1%20Munique!%20Nos%20conhecemos%20no%20evento%20Tech" class="social-card spot reveal" data-channel="Email">
           <div class="card-icon email">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
           </div>
-          <div class="card-info">
-            <div class="card-title">E-mail Profissional</div>
-            <div class="card-sub">muniquefeitoz4@gmail.com</div>
-          </div>
+          <div class="card-info"><div class="card-title">E-mail Profissional</div><div class="card-sub">muniquefeitoz4@gmail.com</div></div>
           <div class="card-arrow">→</div>
         </a>
 
-        <!-- Portfólio Interativo -->
-        <a href="https://muniquefeitoza.online/" target="_blank" rel="noopener noreferrer" class="social-card portfolio-item" data-channel="Portfolio">
-          <div class="card-icon portfolio">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-          </div>
-          <div class="card-info">
-            <div class="card-title">Portfólio Interativo & Blog</div>
-            <div class="card-sub">muniquefeitoza.online · Munux Mainboard</div>
-          </div>
-          <div class="card-badge">LIVE</div>
-        </a>
-
-        <!-- GitHub -->
-        <a href="https://github.com/Munique-Feitoza" target="_blank" rel="noopener noreferrer" class="social-card" data-channel="GitHub">
+        <a href="https://github.com/Munique-Feitoza" target="_blank" rel="noopener noreferrer" class="social-card spot reveal" data-channel="GitHub">
           <div class="card-icon github">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
           </div>
-          <div class="card-info">
-            <div class="card-title">GitHub</div>
-            <div class="card-sub">@Munique-Feitoza · Projetos & Commits</div>
-          </div>
+          <div class="card-info"><div class="card-title">GitHub</div><div class="card-sub">@Munique-Feitoza · Projetos &amp; Commits</div></div>
           <div class="card-arrow">→</div>
         </a>
 
-        <a href="https://www.youtube.com/@suaamigadev" target="_blank" rel="noopener noreferrer" class="social-card youtube-item" data-channel="YouTube">
+        <a href="https://www.instagram.com/_nitroglicerina_/" target="_blank" rel="noopener noreferrer" class="social-card spot reveal" data-channel="Instagram">
+          <div class="card-icon instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </div>
+          <div class="card-info"><div class="card-title">Instagram</div><div class="card-sub">@_nitroglicerina_</div></div>
+          <div class="card-arrow">→</div>
+        </a>
+
+        <a href="https://www.youtube.com/@suaamigadev" target="_blank" rel="noopener noreferrer" class="social-card spot reveal youtube-item" data-channel="YouTube">
           <div class="card-icon youtube" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
           </div>
           <div class="card-info"><div class="card-title">YouTube</div><div class="card-sub">@suaamigadev · Meu canal novo</div></div>
           <div class="card-arrow">→</div>
         </a>
+      </div>
 
-        <!-- Artigo Científico (Zenodo DOI) -->
-        <a href="https://doi.org/10.5281/zenodo.24641037" target="_blank" rel="noopener noreferrer" class="social-card" data-channel="Zenodo-Paper">
+      <div class="section-title reveal"><span>MEU TRABALHO</span><div class="line"></div></div>
+      <div class="links-grid">
+        <a href="https://muniquefeitoza.online/" target="_blank" rel="noopener noreferrer" class="social-card spot reveal portfolio-item" data-channel="Portfolio">
+          <div class="card-icon portfolio">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <div class="card-info"><div class="card-title">Portfólio Interativo &amp; Blog</div><div class="card-sub">muniquefeitoza.online · Munux Mainboard</div></div>
+          <div class="card-badge">LIVE</div>
+        </a>
+
+        <a href="https://doi.org/10.5281/zenodo.24641037" target="_blank" rel="noopener noreferrer" class="social-card spot reveal" data-channel="Zenodo-Paper">
           <div class="card-icon zenodo" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           </div>
-          <div class="card-info">
-            <div class="card-title">Artigo Científico (Zenodo)</div>
-            <div class="card-sub">Kernel Linux drm/nouveau · Preprint</div>
-          </div>
+          <div class="card-info"><div class="card-title">Artigo Científico (Zenodo)</div><div class="card-sub">Kernel Linux drm/nouveau · Preprint</div></div>
           <div class="card-badge">DOI</div>
         </a>
 
-        <!-- Currículo Lattes -->
-        <a href="https://lattes.cnpq.br/3682328283763894" target="_blank" rel="noopener noreferrer" class="social-card" data-channel="Lattes">
+        <a href="https://lattes.cnpq.br/3682328283763894" target="_blank" rel="noopener noreferrer" class="social-card spot reveal" data-channel="Lattes">
           <div class="card-icon lattes" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
           </div>
-          <div class="card-info">
-            <div class="card-title">Currículo Lattes (CNPq)</div>
-            <div class="card-sub">Produção Científica & Acadêmica</div>
-          </div>
+          <div class="card-info"><div class="card-title">Currículo Lattes (CNPq)</div><div class="card-sub">Produção Científica &amp; Acadêmica</div></div>
           <div class="card-arrow">→</div>
         </a>
+      </div>
 
-        <!-- Baixar Currículo PT -->
-        <a href="./curriculo-munique-feitoza.pdf" download="Curriculo-Munique-Feitoza.pdf" class="social-card resume-card" data-channel="Resume-PT">
+      <div class="section-title reveal"><span>CURRÍCULO</span><div class="line"></div></div>
+      <div class="resume-row">
+        <a href="./curriculo-munique-feitoza.pdf" download="Curriculo-Munique-Feitoza.pdf" class="social-card spot reveal resume-card" data-channel="Resume-PT">
           <div class="card-icon resume">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
           </div>
-          <div class="card-info">
-            <div class="card-title">Baixar Currículo (PDF)</div>
-            <div class="card-sub">Versão em Português</div>
-          </div>
+          <div class="card-info"><div class="card-title">Currículo</div><div class="card-sub">PDF · Português</div></div>
           <div class="card-download-icon">⬇</div>
         </a>
-
-        <!-- Baixar Currículo EN -->
-        <a href="./curriculo-munique-feitoza-en.pdf" download="Resume-Munique-Feitoza-EN.pdf" class="social-card resume-card" data-channel="Resume-EN">
+        <a href="./curriculo-munique-feitoza-en.pdf" download="Resume-Munique-Feitoza-EN.pdf" class="social-card spot reveal resume-card" data-channel="Resume-EN">
           <div class="card-icon resume">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
           </div>
-          <div class="card-info">
-            <div class="card-title">Download Resume (EN - PDF)</div>
-            <div class="card-sub">English Version</div>
-          </div>
+          <div class="card-info"><div class="card-title">Resume</div><div class="card-sub">PDF · English</div></div>
           <div class="card-download-icon">⬇</div>
         </a>
       </div>
     </section>
 
+    <!-- ═══════════ CONQUISTAS (carrossel) ═══════════ -->
     <section class="links-section credentials-section" aria-labelledby="credentials-title">
-      <div class="section-title"><span id="credentials-title">CONTRIBUIÇÕES, CERTIFICAÇÕES & CONQUISTAS</span><div class="line"></div></div>
-      <div class="credential-card"><span class="credential-mark">✦</span><div><strong>Linux Kernel Upstream Contributor (torvalds/linux)</strong><p>3 commits mergeados (drm/nouveau -stable 6.6–7.3, ALSA usb-audio -stable 7.3 e ACPI processor idle)</p></div></div>
-      <div class="credential-card"><span class="credential-mark">✦</span><div><strong>Open Mainframe Project (feilong) — Merged PRs</strong><p>PR #1012 (build C23/GCC 14+ no zthin) e PR #1006 (rollback transacional em falha de disco/DB de VM)</p></div></div>
-      <div class="credential-card"><span class="credential-mark">✦</span><div><strong>Publicação Científica — Zenodo (CERN)</strong><p>Preprint sobre regressão no Copy Engine do nouveau · DOI: 10.5281/zenodo.24641037</p></div></div>
-      <div class="credential-card"><span class="credential-mark">✦</span><div><strong>IBM Z Xplore — All Star, Advanced & Concepts</strong><p>Certificações IBM em Enterprise COBOL, z/OS, JCL, Ansible e z/Architecture Assembler (HLASM Part 1 & 2)</p></div></div>
-      <div class="credential-card"><span class="credential-mark">✦</span><div><strong>HackerSec — TOP 2 Nacional CTF & HCP v2</strong><p>2º lugar geral (100% dos desafios resolvidos) e certificação prática de Pentester (HCP v2)</p></div></div>
-      <div class="credential-card"><span class="credential-mark">✦</span><div><strong>NASA Space Apps Challenge — Global Finalist</strong><p>Top 40 Global (2025) · Cosmic Weather Tales / Stellar Narrators</p></div></div>
+      <div class="section-title reveal"><span id="credentials-title">CONTRIBUIÇÕES, CERTIFICAÇÕES &amp; CONQUISTAS</span><div class="line"></div></div>
+      <div class="cred-track reveal" id="cred-track" tabindex="0" aria-label="Conquistas — deslize para o lado">
+        <article class="credential-card spot"><span class="cred-ico" aria-hidden="true">🐧</span><div><strong>Linux Kernel Upstream (torvalds/linux)</strong><p>3 commits mergeados: drm/nouveau (-stable 6.6–7.3), ALSA usb-audio (-stable 7.3) e ACPI processor idle</p></div></article>
+        <article class="credential-card spot"><span class="cred-ico" aria-hidden="true">🏛️</span><div><strong>Open Mainframe Project (feilong)</strong><p>PRs #1012 e #1006 mergeados: build C23/GCC 14+ no zthin e rollback transacional de VM</p></div></article>
+        <article class="credential-card spot"><span class="cred-ico" aria-hidden="true">📄</span><div><strong>Publicação Científica — Zenodo (CERN)</strong><p>Preprint sobre regressão no Copy Engine do nouveau · DOI 10.5281/zenodo.24641037</p></div></article>
+        <article class="credential-card spot"><span class="cred-ico" aria-hidden="true">🎖️</span><div><strong>IBM Z Xplore — All Star, Advanced &amp; Concepts</strong><p>Enterprise COBOL, z/OS, JCL, Ansible e z/Architecture Assembler (HLASM Part 1 &amp; 2)</p></div></article>
+        <article class="credential-card spot"><span class="cred-ico" aria-hidden="true">🛡️</span><div><strong>HackerSec — TOP 2 Nacional CTF &amp; HCP v2</strong><p>2º lugar geral (100% dos desafios resolvidos) e certificação prática de Pentester</p></div></article>
+        <article class="credential-card spot"><span class="cred-ico" aria-hidden="true">🚀</span><div><strong>NASA Space Apps Challenge — Global Finalist</strong><p>Top 40 Global (2025) · Cosmic Weather Tales / Stellar Narrators</p></div></article>
+      </div>
+      <div class="cred-dots" id="cred-dots" aria-hidden="true"></div>
     </section>
 
-    <!-- Rodapé -->
     <footer class="silk-footer">
-      <div>MUNUX CONNECT v1.0 · MUNIQUE FEITOZA</div>
+      <div>MUNUX CONNECT v2.0 · MUNIQUE FEITOZA</div>
     </footer>
   </main>
+
+  <!-- Dock flutuante de ações rápidas (aparece ao rolar) -->
+  <nav class="dock" id="dock" aria-label="Ações rápidas">
+    <button class="dock-main" id="dock-connect" type="button"><span class="sparkle">✨</span><span>Deixar meu contato</span></button>
+    <button class="dock-ico" id="dock-vcard" type="button" aria-label="Salvar contato">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+    </button>
+    <button class="dock-ico" id="dock-qr" type="button" aria-label="Ver QR Code">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- MODAL: Deixar Contato / Conectar -->
   <dialog id="modal-connect" class="cyber-modal">
     <div class="modal-card">
+      <canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+      <div class="sheet-grip" aria-hidden="true"></div>
       <div class="modal-header">
         <div class="modal-tag">NETWORKING</div>
         <h3>Vamos manter contato!</h3>
         <p>Preencha os canais que você preferir pra gente trocar ideias depois do evento ✨</p>
       </div>
 
-      <form id="form-connect" class="connect-form">
+      <form id="form-connect" class="connect-form" autocomplete="on">
         <div class="input-group">
           <label for="inp-nome">👤 Seu Nome (ou apelido):</label>
-          <input type="text" id="inp-nome" name="nome" placeholder="Ex: Camila, Beatriz..." autocomplete="name">
+          <input type="text" id="inp-nome" name="nome" placeholder="Ex: Camila, Beatriz..." autocomplete="name" autocapitalize="words" enterkeyhint="next">
         </div>
 
-        <div class="channel-hint">
-          <span>ESCOLHA ONDE PREFERE QUE EU TE CHAME:</span>
-        </div>
+        <div class="channel-hint"><span>ESCOLHA ONDE PREFERE QUE EU TE CHAME:</span></div>
 
         <div class="input-group">
           <label for="inp-whatsapp">💬 WhatsApp:</label>
-          <input type="tel" id="inp-whatsapp" name="whatsapp" placeholder="Ex: (21) 99999-9999" autocomplete="tel">
+          <input type="tel" id="inp-whatsapp" name="whatsapp" placeholder="Ex: (21) 99999-9999" autocomplete="tel" inputmode="tel" enterkeyhint="next">
         </div>
 
         <div class="input-group">
           <label for="inp-instagram">📸 Instagram:</label>
-          <input type="text" id="inp-instagram" name="instagram" placeholder="Ex: @seu.insta">
+          <input type="text" id="inp-instagram" name="instagram" placeholder="Ex: @seu.insta" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
         </div>
 
         <div class="input-group">
           <label for="inp-linkedin">💼 LinkedIn:</label>
-          <input type="text" id="inp-linkedin" name="linkedin" placeholder="Ex: linkedin.com/in/seu-perfil">
+          <input type="text" id="inp-linkedin" name="linkedin" placeholder="Ex: linkedin.com/in/seu-perfil" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="url" enterkeyhint="next">
         </div>
 
         <div class="input-group">
           <label for="inp-recado">💡 Recado ou assunto que trocamos (opcional):</label>
-          <input type="text" id="inp-recado" name="recado" placeholder="Ex: Adorei seu projeto / vamos marcar um café!">
+          <input type="text" id="inp-recado" name="recado" placeholder="Ex: Adorei seu projeto / vamos marcar um café!" enterkeyhint="send">
         </div>
 
         <div class="modal-actions">
-          <button type="submit" class="btn-submit" id="btn-save-contact">Salvar & Conectar 🚀</button>
+          <button type="submit" class="btn-submit" id="btn-save-contact">Salvar &amp; Conectar 🚀</button>
           <button type="button" class="btn-cancel" id="btn-close-modal">Fechar</button>
         </div>
       </form>
@@ -263,9 +317,10 @@
     </div>
   </dialog>
 
-  <!-- MODAL: QR Code Modal -->
+  <!-- MODAL: QR Code -->
   <dialog id="modal-qr" class="cyber-modal">
     <div class="modal-card qr-card-modal">
+      <div class="sheet-grip" aria-hidden="true"></div>
       <div class="modal-header">
         <div class="modal-tag">QR CODE OFICIAL</div>
         <h3>Aponte a câmera do celular</h3>
@@ -273,10 +328,10 @@
       </div>
 
       <div class="qr-canvas-wrapper" id="qr-display"></div>
-      
+
       <div class="qr-url-box">
         <span id="qr-live-url">https://munique-feitoza.github.io/evento/</span>
-        <button id="btn-copy-url" class="btn-copy" title="Copiar Link">Copiar</button>
+        <button id="btn-copy-url" class="btn-copy" type="button" title="Copiar Link">Copiar</button>
       </div>
 
       <div class="modal-actions">
@@ -284,8 +339,10 @@
       </div>
     </div>
   </dialog>
+
   <script src="./qrcode.min.js"></script>
   <script src="./config.js"></script>
   <script src="./app.js"></script>
+  <script src="./fx.js"></script>
 </body>
 </html>
